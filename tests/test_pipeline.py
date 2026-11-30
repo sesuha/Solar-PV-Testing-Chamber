@@ -135,6 +135,21 @@ def test_geometric_rs_is_upper_bound(recs):
     assert r["g"]["Rs_geo"] > r["sl"]["Rs_slope"] > r["sdm"]["Rs"]
 
 
+def test_slope_construction_reproduces_rs_rsh(recs):
+    """The drawn construction (tangent at Voc meets I = Imp at V1; tangent at Isc meets V = Vmp at I1)
+    gives exactly the slope-method values: Rs = dV/Imp, Rsh = Vmp/dI."""
+    from src.pvcore import slope_construction
+    for key, r in fitted(recs).items():
+        m, sl = r["m"], r["sl"]
+        k = slope_construction(m, sl)
+        assert k["dV"] / m["Imp"] == pytest.approx(sl["Rs_slope"], rel=1e-9), key
+        assert 0 < k["dV"] < m["Voc"], key
+        if np.isfinite(sl["Rsh_slope"]):
+            assert m["Vmp"] / k["dI"] == pytest.approx(sl["Rsh_slope"], rel=1e-9), key
+        else:
+            assert k["dI"] == 0, key
+
+
 # ---------------------------------------------------------------- exports (Phase 7)
 @pytest.fixture(scope="module")
 def summary():
@@ -168,7 +183,10 @@ def test_figure_files():
         pytest.skip("run `python -m src.main` first")
     pdfs = list(figs.rglob("*.pdf"))
     pngs = list(figs.rglob("*.png"))
-    # 53 fitted sweeps x 4 figures + 3 invalid x 2 + 28 overlays (+ per file: E, F, appendix; + contact_sheet_all)
-    assert len(pngs) == 53 * 4 + 3 * 2 + 28 + 2 * 2 + 1
+    # 53 fitted sweeps x 3 (IV_PV, Rs_slope, Rsh_slope) + 3 invalid x 1 (IV_PV) + 28 overlays
+    # + per file E and F + contact_sheet_all; PDFs also include the two appendix files
+    assert len(pngs) == 53 * 3 + 3 + 28 + 2 * 2 + 1
+    for p in pngs:
+        assert not any(s in p.name for s in ("_IVPV", "_Rs.", "_Rsh.")), f"stale old-style figure {p}"
     assert len(pdfs) == len(pngs) + 2
     assert (OUT / "tables" / "panel_table.tex").exists() and (OUT / "methods.md").exists()

@@ -253,6 +253,14 @@ def rs_rsh_slope(c, frac_rs=0.05, frac_rsh=0.20):
                 tan_rs=ps, tan_rsh=ph)
 
 
+def slope_construction(m, sl):
+    """V1/dV for Rs (tangent at Voc meets I = Imp) and I1/dI for Rsh (tangent at Isc meets V = Vmp)."""
+    rs, rsh = sl["Rs_slope"], sl["Rsh_slope"]
+    v1 = m["Voc"] - rs * m["Imp"]
+    i1 = m["Isc"] - (m["Vmp"] / rsh if np.isfinite(rsh) else 0.0)
+    return dict(V1=v1, dV=m["Voc"] - v1, I1=i1, dI=m["Isc"] - i1)
+
+
 from scipy.special import wrightomega  # noqa: E402
 
 

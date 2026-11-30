@@ -47,4 +47,5 @@ instrument:
   V: {rdg_pct: 1.0, fs_pct: 1.0, offset_low: 0.009, offset_high: 0.09, split: 6.0}
   I: {rdg_pct: 1.0, fs_pct: 1.0, offset_low: 0.0009, offset_high: 0.009, split: 0.6}
 
-plots:     {width_single_in: 3.5, width_double_in: 7.16, dpi: 600, formats: [pdf, png]}
+plots:     {width_single_in: 3.5, width_double_in: 7.16, dpi: 600, formats: [pdf, png],
+            show_eps: true}   # Pmax error % line in the sample graph's info box

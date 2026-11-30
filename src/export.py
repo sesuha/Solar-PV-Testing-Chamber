@@ -4,6 +4,8 @@ import pandas as pd
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
+from src.pvcore import slope_construction
+
 NA = "n/a"
 
 
@@ -29,18 +31,22 @@ def per_sweep_table(records):
         if m is None:
             for k in ("Voc (V)", "Isc (A)", "Vmp (V)", "Imp (A)", "Pmax (W)", "Pmax_ref (W)", "ref bracketed",
                       "Pmax_ref SE (%)", "eps_Pmax (%)", "Pmax acceptance", "eps_raw (%)", "u(Pmax) (W)", "FF",
-                      "dV (V)", "dI (A)", "Rs geo (Ω)", "Rs slope (Ω)", "Rs SDM (Ω)", "Rsh geo (Ω)",
+                      "dV = Voc-Vmp (V)", "dI = Isc-Imp (A)", "V1 (V)", "dV = Voc-V1 (V)", "I1 (A)",
+                      "dI = Isc-I1 (A)", "Rs geo (Ω)", "Rs slope (Ω)", "Rs SDM (Ω)", "Rsh geo (Ω)",
                       "Rsh slope (Ω)", "Rsh SDM (Ω)", "SDM n", "SDM nRMSE (%)", "SDM valid", "SDM reject reason",
                       "curve nRMSE", "Isc end line"):
                 row[k] = NA
         else:
+            k = slope_construction(m, sl)
             row.update({"Voc (V)": _num(m["Voc"]), "Isc (A)": _num(m["Isc"]), "Vmp (V)": _num(m["Vmp"]),
                         "Imp (A)": _num(m["Imp"]), "Pmax (W)": _num(m["Pmax"]), "Pmax_ref (W)": _num(m["Pmax_ref"]),
                         "ref bracketed": bool(m["ref_bracketed"]),
                         "Pmax_ref SE (%)": _num(100 * m["Pmax_ref_se"] / m["Pmax_ref"]),
                         "eps_Pmax (%)": _num(m["err_Pmax_pct"]), "Pmax acceptance": r["accept"],
                         "eps_raw (%)": _num(m["err_Pmax_raw_pct"]), "u(Pmax) (W)": _num(m["u_Pmax"]),
-                        "FF": _num(m["FF"]), "dV (V)": _num(g["dV"]), "dI (A)": _num(g["dI"]),
+                        "FF": _num(m["FF"]), "dV = Voc-Vmp (V)": _num(g["dV"]), "dI = Isc-Imp (A)": _num(g["dI"]),
+                        "V1 (V)": _num(k["V1"]), "dV = Voc-V1 (V)": _num(k["dV"]), "I1 (A)": _num(k["I1"]),
+                        "dI = Isc-I1 (A)": _num(k["dI"]),
                         "Rs geo (Ω)": _num(g["Rs_geo"]), "Rs slope (Ω)": _num(sl["Rs_slope"]),
                         "Rs SDM (Ω)": _num(sdm["Rs"]) if sdm["valid"] else NA,
                         "Rsh geo (Ω)": _num(g["Rsh_geo"]), "Rsh slope (Ω)": _num(sl["Rsh_slope"]),

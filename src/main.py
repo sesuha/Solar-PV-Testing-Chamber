@@ -2,7 +2,7 @@
 
     python -m src.main                              # all 28 panels / 56 sweeps
     python -m src.main --file "1 Nov" --panel 4     # one panel (summary not rewritten)
-    python -m src.main --show-sdm --no-raw          # SDM curve on Fig. A, hide raw points
+    python -m src.main --show-sdm                   # add the single-diode curve to the sample graphs
 """
 import argparse
 import os
@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 
 from src import pvplots as PL
+from src import sample_plots as SP
 from src.export import methods_text, per_panel_table, per_sweep_table, write_latex, write_summary
 from src.parse import ROOT, load_all, load_config
 from src.pvcore import (acceptance, build_curve, clean_points, decide_shape, fit_sdm, fit_sweep, metrics,
@@ -41,7 +42,8 @@ def analyse_panel(tag, p, pair, S, cfg):
         q, why = qc_sweep(s["V"], s["I"], s["meta"], float(S[other]["I"].max()), status == "used", cfg)
         fits[n] = None if q == "invalid" else fit_sweep(s["V"], s["I"], status, s["meta"]["voc"], s["meta"]["isc"], cfg)
         recs.append(dict(file=tag, panel=p, sample=n, pos=pos, dt=s["meta"].get("dt", ""), qc=q, qc_reasons=why,
-                         V=s["V"], I=s["I"], P=s["P"], status=status))
+                         V=s["V"], I=s["I"], P=s["P"], status=status,
+                         voc_hdr=s["meta"]["voc"], isc_hdr=s["meta"]["isc"]))
     shape = decide_shape(fits[pair[0]], fits[pair[1]], cfg)
     for r in recs:
         f = fits[r["sample"]]
@@ -58,25 +60,26 @@ def analyse_panel(tag, p, pair, S, cfg):
     return recs
 
 
+def sample_meta(r):
+    return {k: r[k] for k in ("file", "panel", "pos", "sample", "voc_hdr", "isc_hdr")}
+
+
 def process_panel(job):
     """Worker: one panel (both sweeps - the pair rule needs both), analysis + figures."""
     tag, p, pair, S, cfg, opts = job
     recs = analyse_panel(tag, p, pair, S, cfg)
     d = panel_dir(tag, p)
+    dpi, show_eps = cfg["plots"]["dpi"], cfg["plots"].get("show_eps", True)
     for r in recs:
-        sty = PL.S_STYLE[r["pos"]]
         base = str(d / f"S{r['sample']}")
         if r.get("c") is None:
-            PL.fig_invalid(r["V"], r["I"], r["status"], "; ".join(r["qc_reasons"]), sty, base + "_IVPV")
-            PL.fig_invalid(r["V"], r["I"], r["status"], "; ".join(r["qc_reasons"]), sty, base + "_IVPV_combined",
-                           combined=True)
+            SP.fig_sample_iv_pv(r["V"], r["I"], sample_meta(r), base + "_IV_PV", dpi,
+                                invalid_reason="; ".join(r["qc_reasons"]))
             continue
-        c, m = r["c"], r["m"]
-        PL.fig_iv_pv(r["V"], r["I"], c, m, sty, base + "_IVPV", sdm=r["sdm"] if opts["show_sdm"] else None,
-                     show_raw=opts["raw"])
-        PL.fig_iv_pv_combined(r["V"], r["I"], c, m, sty, base + "_IVPV_combined", show_raw=opts["raw"])
-        PL.fig_rs(c, m, r["g"], r["sl"], r["sdm"], sty, base + "_Rs")
-        PL.fig_rsh(c, m, r["g"], r["sl"], r["sdm"], sty, base + "_Rsh")
+        SP.fig_sample_iv_pv(r["V"], r["I"], sample_meta(r), base + "_IV_PV", dpi, c=r["c"], m=r["m"],
+                            show_eps=show_eps, sdm=r["sdm"] if opts["show_sdm"] else None)
+        SP.fig_rs_slope(r["c"], r["m"], r["sl"], sample_meta(r), base + "_Rs_slope", dpi)
+        SP.fig_rsh_slope(r["c"], r["m"], r["sl"], sample_meta(r), base + "_Rsh_slope", dpi)
     PL.fig_panel_overlay([(r["V"], r["I"], r.get("c"), r.get("m"), r["status"]) for r in recs],
                          str(d / "overlay"), show_raw=opts["raw"])
     return recs
@@ -110,7 +113,7 @@ def run(file=None, panel=None, show_sdm=False, raw=True, workers=None):
         print(f"subset run: {len(recs)} sweeps, figures in {OUT / 'figures'} (summary not rewritten)")
         return recs
 
-    # per-file figures: E (Pmax summary), F (contact sheet), multi-page appendix PDF of Fig. A
+    # per-file figures: E (Pmax summary), F (contact sheet), multi-page appendix PDF of the sample graphs
     sheet_all = []
     for tag in cfg["panels"]:
         fr = [r for r in recs if r["file"] == tag]
@@ -126,11 +129,11 @@ def run(file=None, panel=None, show_sdm=False, raw=True, workers=None):
             cells.append((f"{tag} P{p}", [(r["V"], r["I"], r.get("c")) for r in pr], shape))
         PL.fig_contact_sheet(cells, str(fd / "contact_sheet"), ncols=4)
         sheet_all += cells
-        with PL.open_multipage(fd / "appendix_IVPV.pdf") as pdf:
+        with PL.open_multipage(fd / "appendix_IV_PV.pdf") as pdf:          # all sample graphs, one per page
             for r in fr:
-                if r.get("m"):
-                    PL.fig_iv_pv(r["V"], r["I"], r["c"], r["m"], PL.S_STYLE[r["pos"]], None, show_raw=raw, pdf=pdf,
-                                 title=f"{tag} · Panel {r['panel']} · S{r['pos']} (#{r['sample']}) · {r['shape']}")
+                SP.fig_sample_iv_pv(r["V"], r["I"], sample_meta(r), None, c=r.get("c"), m=r.get("m"), pdf=pdf,
+                                    show_eps=cfg["plots"].get("show_eps", True),
+                                    invalid_reason=None if r.get("c") else "; ".join(r["qc_reasons"]))
     PL.fig_contact_sheet(sheet_all, str(OUT / "figures" / "contact_sheet_all"), ncols=5)
 
     # Phase 7 exports
@@ -154,8 +157,8 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--file", help='"18 Oct" or "1 Nov"')
     ap.add_argument("--panel", type=int)
-    ap.add_argument("--show-sdm", action="store_true", help="draw the single-diode curve on Fig. A when valid")
-    ap.add_argument("--no-raw", action="store_true", help="hide raw points")
+    ap.add_argument("--show-sdm", action="store_true", help="add the single-diode curve to the sample graphs when valid")
+    ap.add_argument("--no-raw", action="store_true", help="hide raw points in the panel overlays")
     ap.add_argument("--workers", type=int)
     a = ap.parse_args()
     run(a.file, a.panel, show_sdm=a.show_sdm, raw=not a.no_raw, workers=a.workers)
