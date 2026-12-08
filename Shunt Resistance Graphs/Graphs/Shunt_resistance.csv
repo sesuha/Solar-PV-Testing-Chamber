@@ -1,0 +1,57 @@
+﻿Dataset,Sample,Isc (A),Vmp (V),Imp (A),I1 (A),dI = Isc - I1 (A),Rsh = Vmp / dI (ohm),Shunt conductance dI / Vmp (mS),Smooth curve check passed,Rsh caution,Other notes on the smooth curve
+Oct18,11,0.7691,18.467,0.6914,0.72420,0.04494,410.90,2.4337,yes,,"Pmp -5.8% vs highest measured P, -2.5% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow)"
+Oct18,12,0.7714,18.527,0.7002,0.72430,0.04713,393.06,2.5442,yes,,
+Oct18,13,0.3974,22.240,0.3128,0.31656,0.08085,275.06,3.6356,yes,,"Pmp -3.1% vs highest measured P, -1.9% vs highest reading kept (mainly off-sequence readings left out); Voc differs from instrument by +0.82 V"
+Oct18,14,0.7776,20.402,0.6306,0.64892,0.12871,158.51,6.3086,yes,"the sweep starts at 1.5 V, so the curve from 0 V to 1.5 V, and its slope at Isc, are extrapolated by the smooth curve",
+Oct18,16,0.7925,18.102,0.6981,0.72259,0.06986,259.11,3.8594,yes,,"Pmp -2.6% vs highest measured P, -2.2% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow)"
+Oct18,17,0.8247,17.752,0.6789,0.70807,0.11665,152.18,6.5713,yes,,
+Oct18,19,0.6730,20.947,0.4923,0.49787,0.17511,119.62,8.3598,yes,,"Pmp -2.8% vs highest measured P, -0.5% vs highest reading kept (mainly off-sequence readings left out)"
+Oct18,20,0.6963,20.725,0.4904,0.49563,0.20069,103.27,9.6832,yes,"the readings have steps, so the slope is that of the smooth curve, not of the readings near Isc","Pmp -3.4% vs highest measured P, -2.7% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow); the measured curve has steps/shoulders that a smooth I–V curve cannot follow (average misfit 1.0%)"
+Oct18,22,0.8193,17.145,0.6982,0.71937,0.09992,171.59,5.8279,yes,,
+Oct18,23,0.8084,16.919,0.6938,0.72104,0.08734,193.71,5.1622,yes,,"Pmp -4.7% vs highest measured P, -2.6% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow)"
+Oct18,25,0.8466,17.678,0.6705,0.69001,0.15659,112.90,8.8578,yes,,
+Oct18,26,0.8390,17.405,0.6967,0.72039,0.11859,146.77,6.8136,yes,,
+Oct18,29,2.2155,18.843,1.7875,1.85602,0.35952,52.41,19.0796,yes,,
+Oct18,30,2.1828,18.412,1.8284,1.92569,0.25711,71.61,13.9642,yes,,
+Oct18,32,0.4817,11.370,0.2408,0.24084,0.24087,47.20,21.1852,yes,"the tangent starts at the curve's Isc, -14.7% from the instrument Isc; the readings have steps, so the slope is that of the smooth curve, not of the readings near Isc","Pmp +5.9% vs highest measured P, +5.9% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow); the measured curve has steps/shoulders that a smooth I–V curve cannot follow (average misfit 5.3%); model Isc is -14.7% vs instrument Isc"
+Oct18,33,0.4830,11.367,0.2415,0.24153,0.24148,47.07,21.2439,yes,"the tangent starts at the curve's Isc, -12.0% from the instrument Isc; the readings have steps, so the slope is that of the smooth curve, not of the readings near Isc","Pmp +9.5% vs highest measured P, +9.5% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow); the measured curve has steps/shoulders that a smooth I–V curve cannot follow (average misfit 4.9%); model Isc is -12.0% vs instrument Isc"
+Oct18,35,2.1982,15.723,1.8881,1.94171,0.25652,61.29,16.3146,yes,,Voc differs from instrument by -0.74 V
+Oct18,36,2.1324,15.923,1.8540,1.91183,0.22057,72.19,13.8527,yes,,Voc differs from instrument by -0.74 V
+Oct18,40,3.0070,15.792,2.4810,2.96623,0.04077,387.34,2.5817,yes,"the sweep starts at 1.4 V, so the curve from 0 V to 1.4 V, and its slope at Isc, are extrapolated by the smooth curve",
+Oct18,41,3.0423,15.910,2.4830,2.77926,0.26305,60.48,16.5337,yes,"the sweep starts at 3.6 V, so the curve from 0 V to 3.6 V, and its slope at Isc, are extrapolated by the smooth curve",
+Oct18,42,1.9576,12.544,1.3110,1.66521,0.29238,42.90,23.3082,yes,,
+Oct18,43,1.9736,11.443,1.3735,1.68111,0.29248,39.13,25.5587,yes,"the readings have steps, so the slope is that of the smooth curve, not of the readings near Isc","Pmp -2.7% vs highest measured P, -2.7% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow); the measured curve has steps/shoulders that a smooth I–V curve cannot follow (average misfit 1.0%)"
+Oct18,45,1.4857,13.155,0.7549,0.76477,0.72096,18.25,54.8061,yes,,
+Oct18,46,1.4820,13.115,0.7770,0.82317,0.65881,19.91,50.2350,yes,"the tangent starts at the curve's Isc, -10.8% from the instrument Isc",model Isc is -10.8% vs instrument Isc
+Oct18,48,2.9590,17.163,1.8276,1.94648,1.01250,16.95,58.9929,yes,,
+Oct18,49,2.8237,16.857,1.8458,2.02843,0.79529,21.20,47.1782,yes,,
+Nov01,1,2.5846,15.347,2.2869,2.35139,0.23316,65.82,15.1922,yes,"the sweep starts at 3.3 V, so the curve from 0 V to 3.3 V, and its slope at Isc, are extrapolated by the smooth curve; the readings have steps, so the slope is that of the smooth curve, not of the readings near Isc","Pmp +9.8% vs highest measured P, +9.8% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow); the measured curve has steps/shoulders that a smooth I–V curve cannot follow (average misfit 1.4%)"
+Nov01,2,2.6713,16.498,2.1524,2.29506,0.37629,43.84,22.8076,yes,,"Pmp -6.4% vs highest measured P, +3.3% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow)"
+Nov01,5,2.5564,16.101,2.1482,2.45623,0.10018,160.72,6.2221,yes,"the sweep starts at 2.7 V, so the curve from 0 V to 2.7 V, and its slope at Isc, are extrapolated by the smooth curve",
+Nov01,6,2.4906,16.102,2.1100,2.36139,0.12918,124.66,8.0221,yes,"the sweep starts at 4.8 V, so the curve from 0 V to 4.8 V, and its slope at Isc, are extrapolated by the smooth curve",
+Nov01,8,3.5784,18.161,2.4021,2.54958,1.02879,17.65,56.6470,yes,,
+Nov01,9,3.5267,17.482,2.4405,2.68792,0.83875,20.84,47.9769,yes,,"Pmp +5.3% vs highest measured P, +5.3% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow)"
+Nov01,11,4.5473,19.172,3.9265,4.15575,0.39152,48.97,20.4214,yes,,"Pmp -3.2% vs highest measured P, -2.0% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow)"
+Nov01,12,4.5048,19.106,3.8359,4.03237,0.47243,40.44,24.7263,yes,,"Pmp -4.9% vs highest measured P, -3.7% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow)"
+Nov01,14,2.3617,19.367,1.8127,1.99850,0.36319,53.33,18.7525,yes,,
+Nov01,15,2.4432,19.272,1.8334,1.98269,0.46047,41.85,23.8929,yes,,
+Nov01,17,3.3370,20.434,2.6139,2.75387,0.58310,35.04,28.5359,yes,,
+Nov01,18,3.2627,19.980,2.6870,2.91331,0.34938,57.19,17.4864,yes,"the sweep starts at 6.5 V, so the curve from 0 V to 6.5 V, and its slope at Isc, are extrapolated by the smooth curve",
+Nov01,21,2.3783,19.362,1.7921,1.97726,0.40105,48.28,20.7132,yes,,
+Nov01,22,2.3267,19.023,1.7837,2.01660,0.31010,61.35,16.3012,yes,,
+Nov01,24,4.1191,19.319,3.5366,3.85152,0.26759,72.20,13.8511,yes,"the sweep starts at 7.7 V, so the curve from 0 V to 7.7 V, and its slope at Isc, are extrapolated by the smooth curve",
+Nov01,25,4.1671,19.255,3.5288,3.78218,0.38494,50.02,19.9913,yes,"the sweep starts at 4.1 V, so the curve from 0 V to 4.1 V, and its slope at Isc, are extrapolated by the smooth curve",
+Nov01,27,1.0249,18.620,0.6164,0.62352,0.40134,46.40,21.5538,yes,,"Pmp -12.0% vs highest measured P, -0.7% vs highest reading kept (mainly off-sequence readings left out)"
+Nov01,28,0.9661,17.788,0.5030,0.50456,0.46156,38.54,25.9477,yes,,"Pmp -12.0% vs highest measured P, -2.5% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow)"
+Nov01,29,1.7741,15.385,1.1738,1.31851,0.45560,33.77,29.6135,yes,,
+Nov01,30,1.6263,15.381,1.0653,1.21262,0.41373,37.18,26.8988,yes,,"Pmp -2.2% vs highest measured P, -2.2% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow)"
+Nov01,31,2.1785,15.292,1.1682,1.25204,0.92643,16.51,60.5809,yes,,"Pmp -2.4% vs highest measured P, -2.2% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow)"
+Nov01,32,2.0489,14.821,1.1548,1.37542,0.67346,22.01,45.4389,yes,,
+Nov01,33,1.7132,14.690,0.8812,0.89710,0.81613,18.00,55.5572,yes,,"Pmp -2.1% vs highest measured P, -2.1% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow)"
+Nov01,34,1.5140,14.507,0.8407,0.93653,0.57747,25.12,39.8060,yes,,"Pmp -6.2% vs highest measured P, -1.3% vs highest reading kept (mainly off-sequence readings left out)"
+Nov01,36,0.0932,21.483,0.0544,0.05469,0.03847,558.44,1.7907,yes,,
+Nov01,37,0.0220,21.607,0.0212,0.02163,0.00037,57763.36,0.0173,yes,"the sweep starts at 21.4 V, so the curve from 0 V to 21.4 V, and its slope at Isc, are extrapolated by the smooth curve","the sweep covers only the top of the curve, so FF is not meaningful"
+Nov01,38,2.0575,18.837,1.9215,2.00299,0.05448,345.73,2.8924,yes,"the sweep starts at 7.1 V, so the curve from 0 V to 7.1 V, and its slope at Isc, are extrapolated by the smooth curve",
+Nov01,39,2.1362,18.647,1.9014,1.96921,0.16699,111.67,8.9552,yes,"the sweep starts at 4.4 V, so the curve from 0 V to 4.4 V, and its slope at Isc, are extrapolated by the smooth curve","Pmp -2.4% vs highest measured P, -1.8% vs highest reading kept (mainly off-sequence readings left out)"
+Nov01,40,0.9323,19.860,0.8728,0.92595,0.00633,3138.26,0.3186,yes,"the sweep starts at 4.3 V, so the curve from 0 V to 4.3 V, and its slope at Isc, are extrapolated by the smooth curve; the flat part is almost level (ΔI under 1% of Isc), so Rsh is very large and only roughly determined",
+Nov01,41,0.9848,19.637,0.8608,0.89964,0.08514,230.64,4.3358,yes,,

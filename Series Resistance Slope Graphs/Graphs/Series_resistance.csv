@@ -1,0 +1,57 @@
+﻿Dataset,Sample,Voc (V),Vmp (V),Imp (A),V1 (V),dV = Voc - V1 (V),Rs = dV / Imp (ohm),Smooth curve check passed,Rs caution,Other notes on the smooth curve
+Oct18,11,21.937,18.467,0.6914,20.379,1.558,2.2536,yes,,"Pmp -5.8% vs highest measured P, -2.5% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow)"
+Oct18,12,21.720,18.527,0.7002,20.090,1.630,2.3278,yes,,
+Oct18,13,24.192,22.240,0.3128,23.453,0.739,2.3627,yes,"the tangent is drawn at the curve's Voc, +0.82 V from the instrument Voc","Pmp -3.1% vs highest measured P, -1.9% vs highest reading kept (mainly off-sequence readings left out); Voc differs from instrument by +0.82 V"
+Oct18,14,23.952,20.402,0.6306,22.196,1.756,2.7851,yes,,
+Oct18,16,21.649,18.102,0.6981,19.661,1.988,2.8477,yes,,"Pmp -2.6% vs highest measured P, -2.2% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow)"
+Oct18,17,21.423,17.752,0.6789,19.653,1.770,2.6066,yes,,
+Oct18,19,23.585,20.947,0.4923,22.137,1.448,2.9406,yes,,"Pmp -2.8% vs highest measured P, -0.5% vs highest reading kept (mainly off-sequence readings left out)"
+Oct18,20,23.393,20.725,0.4904,21.952,1.441,2.9375,yes,"the readings have steps, so the slope is that of the smooth curve, not of the readings near Voc","Pmp -3.4% vs highest measured P, -2.7% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow); the measured curve has steps/shoulders that a smooth I–V curve cannot follow (average misfit 1.0%)"
+Oct18,22,21.621,17.145,0.6982,18.433,3.188,4.5669,yes,,
+Oct18,23,21.377,16.919,0.6938,18.404,2.972,4.2838,yes,,"Pmp -4.7% vs highest measured P, -2.6% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow)"
+Oct18,25,21.066,17.678,0.6705,19.260,1.807,2.6943,yes,,
+Oct18,26,20.841,17.405,0.6967,19.001,1.840,2.6409,yes,,
+Oct18,29,23.221,18.843,1.7875,20.713,2.508,1.4031,yes,,
+Oct18,30,23.011,18.412,1.8284,20.487,2.524,1.3802,yes,,
+Oct18,32,20.311,11.370,0.2408,19.034,1.278,5.3054,yes,"low fill factor (FF 0.28): the curve is far from a normal diode shape, so the slope at Voc includes more than the series resistance and ΔV/Imp overstates Rs; the readings have steps, so the slope is that of the smooth curve, not of the readings near Voc","Pmp +5.9% vs highest measured P, +5.9% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow); the measured curve has steps/shoulders that a smooth I–V curve cannot follow (average misfit 5.3%); model Isc is -14.7% vs instrument Isc"
+Oct18,33,20.127,11.367,0.2415,18.940,1.187,4.9139,yes,"low fill factor (FF 0.28): the curve is far from a normal diode shape, so the slope at Voc includes more than the series resistance and ΔV/Imp overstates Rs; the readings have steps, so the slope is that of the smooth curve, not of the readings near Voc","Pmp +9.5% vs highest measured P, +9.5% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow); the measured curve has steps/shoulders that a smooth I–V curve cannot follow (average misfit 4.9%); model Isc is -12.0% vs instrument Isc"
+Oct18,35,22.712,15.723,1.8881,16.554,6.158,3.2613,yes,"the tangent is drawn at the curve's Voc, -0.74 V from the instrument Voc",Voc differs from instrument by -0.74 V
+Oct18,36,22.518,15.923,1.8540,16.854,5.663,3.0546,yes,"the tangent is drawn at the curve's Voc, -0.74 V from the instrument Voc",Voc differs from instrument by -0.74 V
+Oct18,40,21.664,15.792,2.4810,18.823,2.841,1.1453,yes,,
+Oct18,41,21.506,15.910,2.4830,18.446,3.060,1.2325,yes,,
+Oct18,42,20.289,12.544,1.3110,14.889,5.400,4.1189,yes,"low fill factor (FF 0.41): the curve is far from a normal diode shape, so the slope at Voc includes more than the series resistance and ΔV/Imp overstates Rs",
+Oct18,43,20.377,11.443,1.3735,12.403,7.974,5.8058,yes,"low fill factor (FF 0.39): the curve is far from a normal diode shape, so the slope at Voc includes more than the series resistance and ΔV/Imp overstates Rs; the readings have steps, so the slope is that of the smooth curve, not of the readings near Voc","Pmp -2.7% vs highest measured P, -2.7% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow); the measured curve has steps/shoulders that a smooth I–V curve cannot follow (average misfit 1.0%)"
+Oct18,45,24.824,13.155,0.7549,14.995,9.829,13.0195,yes,"low fill factor (FF 0.27): the curve is far from a normal diode shape, so the slope at Voc includes more than the series resistance and ΔV/Imp overstates Rs",
+Oct18,46,24.702,13.115,0.7770,14.376,10.326,13.2890,yes,"low fill factor (FF 0.28): the curve is far from a normal diode shape, so the slope at Voc includes more than the series resistance and ΔV/Imp overstates Rs",model Isc is -10.8% vs instrument Isc
+Oct18,48,23.647,17.163,1.8276,20.956,2.691,1.4725,yes,,
+Oct18,49,23.490,16.857,1.8458,20.527,2.963,1.6052,yes,,
+Nov01,1,21.859,15.347,2.2869,16.153,5.706,2.4952,yes,"the readings have steps, so the slope is that of the smooth curve, not of the readings near Voc","Pmp +9.8% vs highest measured P, +9.8% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow); the measured curve has steps/shoulders that a smooth I–V curve cannot follow (average misfit 1.4%)"
+Nov01,2,21.974,16.498,2.1524,18.501,3.473,1.6135,yes,,"Pmp -6.4% vs highest measured P, +3.3% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow)"
+Nov01,5,22.123,16.101,2.1482,18.702,3.421,1.5925,yes,,
+Nov01,6,21.984,16.102,2.1100,18.488,3.496,1.6568,yes,,
+Nov01,8,23.840,18.161,2.4021,21.380,2.460,1.0241,yes,,
+Nov01,9,23.647,17.482,2.4405,21.010,2.637,1.0806,yes,,"Pmp +5.3% vs highest measured P, +5.3% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow)"
+Nov01,11,23.651,19.172,3.9265,21.419,2.232,0.5685,yes,,"Pmp -3.2% vs highest measured P, -2.0% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow)"
+Nov01,12,23.444,19.106,3.8359,21.229,2.215,0.5774,yes,,"Pmp -4.9% vs highest measured P, -3.7% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow)"
+Nov01,14,25.384,19.367,1.8127,22.744,2.640,1.4565,yes,,
+Nov01,15,25.221,19.272,1.8334,22.371,2.850,1.5546,yes,,
+Nov01,17,25.608,20.434,2.6139,23.002,2.606,0.9968,yes,,
+Nov01,18,25.454,19.980,2.6870,22.927,2.526,0.9402,yes,,
+Nov01,21,25.584,19.362,1.7921,22.807,2.777,1.5497,yes,,
+Nov01,22,25.399,19.023,1.7837,22.636,2.763,1.5491,yes,,
+Nov01,24,25.617,19.319,3.5366,21.881,3.737,1.0565,yes,,
+Nov01,25,25.438,19.255,3.5288,21.578,3.860,1.0939,yes,,
+Nov01,27,26.994,18.620,0.6164,19.836,7.159,11.6146,yes,"low fill factor (FF 0.41): the curve is far from a normal diode shape, so the slope at Voc includes more than the series resistance and ΔV/Imp overstates Rs","Pmp -12.0% vs highest measured P, -0.7% vs highest reading kept (mainly off-sequence readings left out)"
+Nov01,28,26.798,17.788,0.5030,19.375,7.423,14.7564,yes,"low fill factor (FF 0.35): the curve is far from a normal diode shape, so the slope at Voc includes more than the series resistance and ΔV/Imp overstates Rs","Pmp -12.0% vs highest measured P, -2.5% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow)"
+Nov01,29,26.791,15.385,1.1738,16.718,10.072,8.5806,yes,"low fill factor (FF 0.38): the curve is far from a normal diode shape, so the slope at Voc includes more than the series resistance and ΔV/Imp overstates Rs",
+Nov01,30,26.356,15.381,1.0653,16.993,9.363,8.7890,yes,"low fill factor (FF 0.38): the curve is far from a normal diode shape, so the slope at Voc includes more than the series resistance and ΔV/Imp overstates Rs","Pmp -2.2% vs highest measured P, -2.2% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow)"
+Nov01,31,26.927,15.292,1.1682,18.555,8.371,7.1658,yes,"low fill factor (FF 0.30): the curve is far from a normal diode shape, so the slope at Voc includes more than the series resistance and ΔV/Imp overstates Rs","Pmp -2.4% vs highest measured P, -2.2% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow)"
+Nov01,32,26.740,14.821,1.1548,16.983,9.757,8.4495,yes,"low fill factor (FF 0.31): the curve is far from a normal diode shape, so the slope at Voc includes more than the series resistance and ΔV/Imp overstates Rs",
+Nov01,33,26.632,14.690,0.8812,17.202,9.430,10.7018,yes,"low fill factor (FF 0.28): the curve is far from a normal diode shape, so the slope at Voc includes more than the series resistance and ΔV/Imp overstates Rs","Pmp -2.1% vs highest measured P, -2.1% vs highest reading kept (steps/sharp knee in the data that a single smooth bend cannot follow)"
+Nov01,34,26.509,14.507,0.8407,16.017,10.491,12.4793,yes,"low fill factor (FF 0.30): the curve is far from a normal diode shape, so the slope at Voc includes more than the series resistance and ΔV/Imp overstates Rs","Pmp -6.2% vs highest measured P, -1.3% vs highest reading kept (mainly off-sequence readings left out)"
+Nov01,36,26.168,21.483,0.0544,23.016,3.153,58.0037,yes,"very low current (Isc 0.093 A): near Voc the slope is set mostly by the diode itself, so ΔV/Imp greatly overstates Rs",
+Nov01,37,25.636,21.607,0.0212,22.814,2.823,133.2989,yes,"very low current (Isc 0.022 A): near Voc the slope is set mostly by the diode itself, so ΔV/Imp greatly overstates Rs","the sweep covers only the top of the curve, so FF is not meaningful"
+Nov01,38,22.205,18.837,1.9215,20.596,1.609,0.8376,yes,,
+Nov01,39,21.900,18.647,1.9014,20.293,1.607,0.8451,yes,,"Pmp -2.4% vs highest measured P, -1.8% vs highest reading kept (mainly off-sequence readings left out)"
+Nov01,40,24.485,19.860,0.8728,22.033,2.452,2.8095,yes,,
+Nov01,41,24.100,19.637,0.8608,21.583,2.518,2.9248,yes,,
