@@ -5,12 +5,15 @@ I-V / P-V graphs that have the excluded readings marked.
 Run in VS Code (Run Python File) or from a terminal:
     python shunt_resistance.py
 
-Construction (same as the hand sketch, slope method)
-----------------------------------------------------
-    1. Draw the tangent to the I-V curve at Isc (along the flat part).
-    2. Read the tangent at Vmp: that current is I1.
-    3. dI = Isc - I1   (between the Isc level and I1, at Vmp)
-    4. Rsh = Vmp / dI  (= -dV/dI at Isc; dI / Vmp itself is the shunt conductance)
+Construction (as in the corrected hand sketch, slope method)
+------------------------------------------------------------
+    1. Draw the tangent to the I-V curve at Isc (along the flat part),
+       carried on a little past Vmp.
+    2. Go up the vertical line at Vmp, past the maximum power point, to the
+       tangent. Carry that point across to the current axis: that current is I1.
+    3. dI = Isc - I1, the bracket on the current axis between Isc and I1.
+    4. Rsh = Vmp / dI = Vmp / (Isc - I1)
+       (= -dV/dI at Isc; dI / Vmp itself is the shunt conductance)
 
 The slope at Isc is taken from the smooth curve (five-parameter single-diode
 model fitted in "Smooth IV-PV Graphs"):
@@ -52,6 +55,8 @@ TABLE_GAP = 0.075        # room for the shunt-resistance table under the results
 FLAT_LIMIT = 0.01        # dI below 1 % of Isc: flat part practically level
 C_SH = "#191919"         # shunt construction lines and marks
 TANGENT_LS = (0, (6, 2, 1.5, 2))   # dash-dot, so the tangent shows where it lies on the curve
+I1_LS = (0, (4, 3))      # dashed line carrying I1 across to the current axis
+DI_X = 0.035             # dI bracket position, as a fraction of the voltage axis (next to the I axis)
 
 
 def load_module(name, path):
@@ -114,16 +119,18 @@ def add_shunt(fig, sm, r, sh, cautions):
     # 1. tangent at Isc along the flat part, carried a little past Vmp
     v_end = min(vmp + 0.12 * xmax, xmax)
     ax.plot([0.0, v_end], [isc, isc - v_end / R], ls=TANGENT_LS, lw=1.3, color=C_SH, zorder=4)
-    # 2. Isc level carried across towards Vmp, so dI can be read against it
-    x = vmp - 0.03 * xmax          # dI bracket sits just left of Vmp, clear of the Pmp star
-    ax.plot([0.0, x], [isc, isc], ls=":", lw=1.1, color=C_SH, alpha=0.8, zorder=2)
+    # 2. up the Vmp line from the maximum power point to the tangent ...
+    ax.plot([vmp, vmp], [r["imp"], i1], color=C_SH, lw=1.1, zorder=4)
     ax.plot(vmp, i1, ls="none", marker="h", ms=8, mfc="white", mec=C_SH, mew=1.6, zorder=7)
-    # 3. dI bracket between I1 and the Isc level
+    #    ... and that point carried across to the current axis: I1
+    ax.plot([0.0, vmp], [i1, i1], ls=I1_LS, lw=1.1, color=C_SH, zorder=2)
+    # 3. dI bracket on the current axis, between Isc and I1
+    x = DI_X * xmax
     ax.annotate("", xy=(x, isc), xytext=(x, i1), zorder=7,
                 arrowprops=dict(arrowstyle="<|-|>", color=C_SH, lw=1.1,
                                 shrinkA=0, shrinkB=0, mutation_scale=9))
-    ax.plot([x - 0.012 * xmax, x + 0.012 * xmax], [isc, isc], color=C_SH, lw=0.9, zorder=7)
-    ax.plot([x - 0.012 * xmax, vmp], [i1, i1], color=C_SH, lw=0.9, zorder=7)
+    ax.plot([0.0, x + 0.012 * xmax], [isc, isc], color=C_SH, lw=0.9, zorder=7)
+    ax.plot([0.0, x + 0.012 * xmax], [i1, i1], color=C_SH, lw=0.9, zorder=7)
 
     # ---------------- below the graph ----------------
     title, note = fig.texts[0], fig.texts[1]
@@ -138,11 +145,12 @@ def add_shunt(fig, sm, r, sh, cautions):
     low = min(lg.get_bbox_to_anchor().transformed(fig.transFigure.inverted()).y0
               for lg in fig.legends)
     handles = [Line2D([], [], color=C_SH, lw=1.3, ls=TANGENT_LS),
-               Line2D([], [], ls="none", marker="h", ms=8, mfc="white", mec=C_SH, mew=1.6),
+               Line2D([], [], ls=I1_LS, lw=1.1, color=C_SH, marker="h", ms=8, mfc="white",
+                      mec=C_SH, mew=1.6),
                Line2D([], [], color=C_SH, ls="none", marker=r"$\updownarrow$", ms=11)]
     labels = ["Tangent to I–V at Isc (slope = −1/Rsh)",
-              "I1 (tangent at Vmp)",
-              "ΔI = Isc − I1"]
+              "I1 (tangent at Vmp, read on the I axis)",
+              "ΔI = Isc − I1 (on the I axis)"]
     fig.legend(handles=handles, labels=labels, loc="upper center",
                bbox_to_anchor=(0.5, low - 0.043), ncol=3, frameon=False,
                fontsize=8.5, handlelength=2.4, columnspacing=1.6)
@@ -168,7 +176,8 @@ def add_shunt(fig, sm, r, sh, cautions):
     x0, y0 = note.get_position()
     note.set_position((x0, y0 - TABLE_GAP))
     extra = ("Shunt resistance (slope method): the tangent to the smooth I–V curve at Isc "
-             f"is read at Vmp as I1; Rsh = Vmp / ΔI = Vmp"
+             "is met by the vertical line at Vmp and that point is carried across to the "
+             f"current axis as I1; ΔI = Isc − I1 on the current axis; Rsh = Vmp / ΔI = Vmp"
              f" / (Isc − I1) = −dV/dI at Isc "
              "(ΔI / Vmp is the shunt conductance).")
     if cautions:
