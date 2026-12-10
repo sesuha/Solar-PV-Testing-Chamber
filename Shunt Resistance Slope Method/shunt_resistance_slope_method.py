@@ -3,7 +3,7 @@ Shunt resistance by the slope-triangle method, drawn on the smooth I-V / P-V
 graphs from "Smooth IV-PV Graphs".
 
 Run in VS Code (Run Python File) or from a terminal:
-    python shunt_resistance_triangle.py
+    python shunt_resistance_slope_method.py
 
 Method (as in the reference figure)
 -----------------------------------
@@ -36,7 +36,7 @@ Used, not changed:
     ../PV_01_November_Filtered_Separate_Sample_Tables.md
 Outputs:
     Graphs/<dataset>/<dataset>_Sample_<n>.png
-    Graphs/Shunt_resistance_triangle.csv
+    Graphs/Shunt_resistance_slope_method.csv
 """
 from pathlib import Path
 import csv
@@ -228,7 +228,7 @@ def main(only=None):
                   + (f"  [caution: {len(cautions)}]" if cautions else ""), flush=True)
 
     if only is None:
-        with open(OUT_DIR / "Shunt_resistance_triangle.csv", "w", newline="",
+        with open(OUT_DIR / "Shunt_resistance_slope_method.csv", "w", newline="",
                   encoding="utf-8-sig") as fh:
             w = csv.writer(fh)
             w.writerow(["Dataset", "Sample", "Isc (A)", "Vmp (V)", "FF = Pmp / (Voc x Isc)",
@@ -238,7 +238,7 @@ def main(only=None):
                         "Rsh = -dVsc / dIsc (ohm)", "Shunt conductance (mS)",
                         "Rsh caution", "Other notes on the smooth curve"])
             w.writerows(rows)
-        print(f"\nSaved {len(rows)} graphs and Shunt_resistance_triangle.csv to {OUT_DIR}")
+        print(f"\nSaved {len(rows)} graphs and Shunt_resistance_slope_method.csv to {OUT_DIR}")
 
 
 if __name__ == "__main__":
